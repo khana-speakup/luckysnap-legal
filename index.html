@@ -245,6 +245,9 @@ footer p{max-width:62ch;margin:0}
 .foot-brand img{width:32px;height:auto}
 .shot{max-width:260px;margin:0 auto;width:100%;border-radius:34px;overflow:hidden;box-shadow:0 30px 50px -20px rgba(42,17,102,.45),0 8px 16px -6px rgba(42,17,102,.2);border:6px solid #fff}
 .shot img{width:100%;height:auto;display:block}
+.card-hero{position:absolute;left:50%;top:0;transform:translateX(-50%);z-index:3;width:300px;border-radius:24px;overflow:hidden;border:6px solid #fff;box-shadow:0 30px 50px -20px rgba(42,17,102,.45),0 8px 16px -6px rgba(42,17,102,.2);animation:up 1.1s var(--ease) .12s both}
+.card-hero img{width:100%;height:auto;display:block}
+@media(max-width:920px){.card-hero{width:230px}}
 </style>
 </head>
 <body>
@@ -286,7 +289,7 @@ footer p{max-width:62ch;margin:0}
     </div>
     <div class="fan">
       <div class="slot phone a"><div><svg><use href="#img"/></svg><b>รูปที่ 1 · หน้ากล้อง</b><small>img/hero-camera.webp</small></div></div>
-      <div class="slot phone b"><div><svg><use href="#img"/></svg><b>รูปที่ 2 · หน้าผลลัพธ์ (เลข 37)</b><small>img/hero-result.webp</small></div></div>
+      <div class="card-hero b"><img src="img/step3-result.webp" alt="หน้าผลการสแกน เลข 71 ความคล้ายจากภาพ 28% พร้อมคำอธิบายจากรูปทรงและกรอบชี้เลข 1, 3 และ 7" width="562" height="1218" decoding="async"></div>
       <div class="slot phone c"><div><svg><use href="#img"/></svg><b>รูปที่ 3 · หน้ากำลังวิเคราะห์</b><small>img/hero-analyzing.webp</small></div></div>
     </div>
   </div>
@@ -302,7 +305,7 @@ footer p{max-width:62ch;margin:0}
   </div>
   <div class="step"><div class="copy"><span class="num"><b>๑</b>ขั้นที่หนึ่ง</span><h3>ส่องสิ่งที่คุณเห็น</h3><p>ถ่ายรูปป้าย ต้นไม้ ลวดลายวัด หรือของใกล้ตัว จะเลือกรูปจากคลังภาพก็ได้</p></div><div class="slot phone"><div><svg><use href="#img"/></svg><b>รูปขั้นที่ ๑ · หน้ากล้อง</b><small>img/step1-camera.webp</small></div></div></div>
   <div class="step"><div class="copy"><span class="num"><b>๒</b>ขั้นที่สอง</span><h3>ให้ AI อ่านภาพให้</h3><p>ตรวจจับตัวเลข รูปทรงที่คล้ายเลข และจำนวนวัตถุ แล้วจัดอันดับเลข 2 และ 3 หลัก</p></div><div class="shot"><img src="img/step2-analyzing.webp" alt="หน้ากำลังวิเคราะห์ภาพในเครื่อง มีแถบความคืบหน้า 70%" width="562" height="1218" loading="lazy" decoding="async"></div></div>
-  <div class="step"><div class="copy"><span class="num"><b>๓</b>ขั้นที่สาม</span><h3>รู้ว่าทำไมเป็นเลขนี้</h3><p>ดูกรอบบนภาพที่ AI ใช้ตัดสิน คะแนนความคล้าย และกดดูสถิติย้อนหลังต่อได้ทันที</p><a class="more" href="#why">ดูตัวอย่างการอธิบายเลข →</a></div><div class="shot"><img src="img/step3-result.webp" alt="หน้าผลการสแกน เลข 71 ความคล้ายจากภาพ 28% พร้อมคำอธิบายจากรูปทรงและกรอบชี้เลข 1, 3 และ 7" width="562" height="1218" loading="lazy" decoding="async"></div></div>
+  <div class="step"><div class="copy"><span class="num"><b>๓</b>ขั้นที่สาม</span><h3>รู้ว่าทำไมเป็นเลขนี้</h3><p>ดูกรอบบนภาพที่ AI ใช้ตัดสิน คะแนนความคล้าย และกดดูสถิติย้อนหลังต่อได้ทันที</p><a class="more" href="#why">ดูตัวอย่างการอธิบายเลข →</a></div><div class="shot"><img src="img/hero-result-card.webp" alt="การ์ดผลลัพธ์ เลข 71 ความคล้ายจากภาพ 28% พร้อมคำอธิบาย และหมายเหตุว่าความคล้ายจากภาพไม่ใช่โอกาสถูกรางวัล" width="600" height="750" loading="lazy" decoding="async"></div></div>
 </div></section>
 
 <!-- 3 FEATURES -->
@@ -334,9 +337,9 @@ footer p{max-width:62ch;margin:0}
   <div class="alt" style="margin-bottom:0">
     <div class="copy"><h2>ทุกเลขมีที่มา</h2><p class="lead" style="margin-bottom:20px">ตัวอย่างจากภาพยักษ์วัด AI ไม่ได้บอกแค่เลข แต่ชี้ว่าเห็นอะไรตรงไหน</p>
       <ul class="notes" style="list-style:none;padding:0;margin:0;display:grid;gap:22px">
-        <li style="display:grid;grid-template-columns:52px 1fr;gap:16px"><span class="k">3</span><div><h3>ส่วนล่างของภาพ</h3><p>ลวดลายโค้งคล้ายเลข 3 แอปวาดกรอบไว้บนภาพให้เห็นชัด</p></div></li>
-        <li style="display:grid;grid-template-columns:52px 1fr;gap:16px"><span class="k">7</span><div><h3>ด้านขวาของภาพ</h3><p>เส้นเฉียงหักมุมคล้ายเลข 7 จึงได้คู่เลข 37 เป็นอันดับแรก</p></div></li>
-        <li style="display:grid;grid-template-columns:52px 1fr;gap:16px"><span class="k">%</span><div><h3>ความคล้าย 86%</h3><p>คือความคล้ายของสิ่งที่เห็นกับรูปตัวเลข ไม่ใช่โอกาสถูกรางวัล</p></div></li>
+        <li style="display:grid;grid-template-columns:52px 1fr;gap:16px"><span class="k">1</span><div><h3>ไม้กระบองกลางตัวยักษ์</h3><p>เส้นตรงตั้งคล้ายเลข 1 (35%) แอปวาดกรอบไว้บนภาพให้เห็นชัด</p></div></li>
+        <li style="display:grid;grid-template-columns:52px 1fr;gap:16px"><span class="k">7</span><div><h3>เขี้ยวทองโค้งด้านซ้ายศีรษะ</h3><p>โค้งนี้คล้ายเลข 7 (30%) เมื่อรวมกับเลข 1 จึงได้คู่เลข 71 เป็นอันดับแรก</p></div></li>
+        <li style="display:grid;grid-template-columns:52px 1fr;gap:16px"><span class="k">%</span><div><h3>ความคล้าย 28%</h3><p>คือความคล้ายของสิ่งที่เห็นกับรูปตัวเลข ไม่ใช่โอกาสถูกรางวัล</p></div></li>
       </ul>
       <span class="pill">ความคล้ายจากภาพ ≠ สถิติย้อนหลัง ≠ โอกาสในอนาคต</span></div>
     <div class="slot phone" style="max-width:300px"><div><svg><use href="#img"/></svg><b>รูปตัวอย่าง · หน้าผลลัพธ์พร้อมกรอบ 3 และ 7</b><small>img/why-result.webp</small></div></div>
