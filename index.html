@@ -245,6 +245,9 @@ footer p{max-width:62ch;margin:0}
 .foot-brand img{width:32px;height:auto}
 .shot{max-width:260px;margin:0 auto;width:100%;border-radius:34px;overflow:hidden;box-shadow:0 30px 50px -20px rgba(42,17,102,.45),0 8px 16px -6px rgba(42,17,102,.2);border:6px solid #fff}
 .shot img{width:100%;height:auto;display:block}
+.card-hero{position:absolute;left:50%;top:0;transform:translateX(-50%);z-index:3;width:300px;border-radius:24px;overflow:hidden;border:6px solid #fff;box-shadow:0 30px 50px -20px rgba(42,17,102,.45),0 8px 16px -6px rgba(42,17,102,.2);animation:up 1.1s var(--ease) .12s both}
+.card-hero img{width:100%;height:auto;display:block}
+@media(max-width:920px){.card-hero{width:230px}}
 </style>
 </head>
 <body>
@@ -286,7 +289,7 @@ footer p{max-width:62ch;margin:0}
     </div>
     <div class="fan">
       <div class="slot phone a"><div><svg><use href="#img"/></svg><b>รูปที่ 1 · หน้ากล้อง</b><small>img/hero-camera.webp</small></div></div>
-      <div class="slot phone b"><div><svg><use href="#img"/></svg><b>รูปที่ 2 · หน้าผลลัพธ์ (เลข 37)</b><small>img/hero-result.webp</small></div></div>
+      <div class="card-hero b"><img src="img/hero-result-card.webp" alt="การ์ดผลลัพธ์ เลข 71 ความคล้ายจากภาพ 28% พร้อมคำอธิบาย และหมายเหตุว่าความคล้ายจากภาพไม่ใช่โอกาสถูกรางวัล" width="600" height="750" decoding="async"></div>
       <div class="slot phone c"><div><svg><use href="#img"/></svg><b>รูปที่ 3 · หน้ากำลังวิเคราะห์</b><small>img/hero-analyzing.webp</small></div></div>
     </div>
   </div>
