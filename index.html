@@ -200,6 +200,18 @@ footer p{max-width:62ch;margin:0}
 .fc{background:#fff;border:1px solid #EADFCB;border-radius:24px;padding:26px 26px 28px;box-shadow:0 1px 0 #EADFCB,0 18px 30px -22px rgba(42,17,102,.35)}
 .fc .slot{aspect-ratio:1/1;max-width:120px;margin:0 0 18px;border-radius:24px;padding:8px}
 .fc .ico{display:block;width:120px;height:120px;margin:0 0 14px}
+.fc{transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s}
+.fc:hover{transform:translateY(-6px);border-color:#D9C79D;box-shadow:0 1px 0 #EADFCB,0 26px 36px -22px rgba(42,17,102,.45)}
+.fc:hover .ico{animation-play-state:paused;transform:scale(1.07) rotate(-3deg)}
+.fc .ico{transition:transform .35s var(--ease)}
+@keyframes fcIn{from{opacity:0;translate:0 36px;scale:.96}to{opacity:1;translate:0 0;scale:1}}
+@keyframes icoPop{from{opacity:0;translate:0 14px;scale:.6;rotate:-10deg}60%{rotate:3deg}to{opacity:1;translate:0 0;scale:1;rotate:0deg}}
+@keyframes icoFloat{50%{translate:0 -6px}}
+.js .fc{opacity:0}
+.js .fc .ico{opacity:0}
+.js .fc.in{animation:fcIn .8s var(--ease) calc(var(--i,0)*110ms) both}
+.js .fc.in .ico{animation:icoPop .8s var(--ease) calc(var(--i,0)*110ms + 220ms) both,icoFloat 4.5s ease-in-out calc(var(--i,0)*110ms + 1.2s) infinite}
+@media(prefers-reduced-motion:reduce){.js .fc,.js .fc .ico{opacity:1}.js .fc.in,.js .fc.in .ico{animation:none}.fc,.fc .ico{transition:none}.fc:hover{transform:none}.fc:hover .ico{transform:none}}
 .fc .slot svg{width:26px;height:26px;margin:0}
 .fc .slot small{display:none}
 .fc h3{font-size:20px;margin:0 0 6px;color:var(--deep)}.fc p{margin:0;color:var(--mute);font-size:16px}
@@ -252,6 +264,7 @@ footer p{max-width:62ch;margin:0}
 .side-shot{position:absolute;width:230px;border-radius:30px;overflow:hidden;border:6px solid #fff;box-shadow:0 30px 50px -20px rgba(42,17,102,.45),0 8px 16px -6px rgba(42,17,102,.2);animation:up 1.1s var(--ease) .24s both}
 .side-shot img{width:100%;height:auto;display:block}
 </style>
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -400,4 +413,11 @@ footer p{max-width:62ch;margin:0}
   <span class="foot-brand"><img src="img/logo-lotus-128.webp" width="32" height="32" alt="" loading="lazy">LuckySnap AI</span>
   <p>เพื่อความบันเทิงและการสำรวจสถิติเท่านั้น ผลการวิเคราะห์ไม่ใช่การทำนายหรือการรับประกันผลรางวัล การเสี่ยงโชคมีความเสี่ยง โปรดใช้วิจารณญาณ</p>
 </div></footer>
+<script>
+(function(){var c=[].slice.call(document.querySelectorAll(".fc"));
+c.forEach(function(e,i){e.style.setProperty("--i",i%3)});
+if(!("IntersectionObserver" in window)){c.forEach(function(e){e.classList.add("in")});return}
+var o=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");o.unobserve(x.target)}})},{threshold:.25,rootMargin:"0px 0px -6% 0px"});
+c.forEach(function(e){o.observe(e)});})();
+</script>
 </body></html>
