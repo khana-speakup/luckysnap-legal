@@ -207,6 +207,7 @@ footer p{max-width:62ch;margin:0}
 .strip svg{width:20px;height:20px;stroke:var(--amber);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 /* stepped story */
 .story .step{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;text-align:left;margin-bottom:72px}
+.story .step:last-child{margin-bottom:0}
 .story .step:nth-child(even) .copy{order:2}
 .story .step .slot{max-width:230px;margin:0 auto;width:100%}
 .story .step h3{font-size:clamp(26px,3.2vw,36px);margin:12px 0 10px;color:var(--deep)}
@@ -361,7 +362,7 @@ footer p{max-width:62ch;margin:0}
 </div>
 
 <!-- 2 THREE STEPS -->
-<section id="how" class="story"><div class="wrap">
+<section id="how" class="story" style="padding-bottom:40px"><div class="wrap">
   <div class="center">
     <div class="orn"><svg><use href="#lotus"/></svg></div>
     <h2>แค่สามขั้นตอน ที่เหลือให้ AI</h2>
@@ -373,7 +374,7 @@ footer p{max-width:62ch;margin:0}
 </div></section>
 
 <!-- 3 FEATURES -->
-<section id="features" style="background:linear-gradient(180deg,var(--cream),#F6ECFF)"><div class="wrap">
+<section id="features" style="background:linear-gradient(180deg,var(--cream),#F6ECFF);padding-top:40px"><div class="wrap">
   <div class="center"><h2>ในแอปมีอะไรบ้าง</h2><p class="lead">หกสิ่งที่ทำให้ LuckySnap ต่างจากการสุ่มเลขทั่วไป</p></div>
   <div class="cards">
     <div class="fc"><img class="ico" src="img/feature-explain.webp" alt="" width="120" height="120" loading="lazy" decoding="async"><h3>อธิบายได้ทุกเลข</h3><p>ทุกตัวเลขผูกกลับไปยังร่องรอยที่ปรากฏในภาพ ไม่มีเลขลอยๆ</p></div>
