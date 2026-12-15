@@ -207,6 +207,7 @@ footer p{max-width:62ch;margin:0}
 .strip svg{width:20px;height:20px;stroke:var(--amber);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 /* stepped story */
 .story .step{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;text-align:left;margin-bottom:72px}
+.story .step:last-child{margin-bottom:0}
 .story .step:nth-child(even) .copy{order:2}
 .story .step .slot{max-width:230px;margin:0 auto;width:100%}
 .story .step h3{font-size:clamp(26px,3.2vw,36px);margin:12px 0 10px;color:var(--deep)}
@@ -263,6 +264,7 @@ footer p{max-width:62ch;margin:0}
 .alt ul:not(.notes){margin:18px 0 0;padding:0;list-style:none;display:grid;gap:12px}
 .alt ul:not(.notes) li{display:flex;gap:12px;color:var(--mute);font-size:17px}
 .alt ul:not(.notes) li::before{content:"";flex:none;width:9px;height:9px;margin-top:.7em;border-radius:50%;background:var(--amber)}
+@media(min-width:921px){.copy.ind{padding-left:72px}}
 .alt .slot{max-width:420px;margin:0 auto;width:100%}
 .priv{max-width:1060px;margin:0 auto}
 .priv-card{display:grid;grid-template-columns:360px 1fr;gap:56px;align-items:center;background:#fff;border-radius:32px;padding:40px;box-shadow:0 1px 0 #EADFCB,0 30px 50px -30px rgba(42,17,102,.3)}
@@ -361,19 +363,19 @@ footer p{max-width:62ch;margin:0}
 </div>
 
 <!-- 2 THREE STEPS -->
-<section id="how" class="story"><div class="wrap">
+<section id="how" class="story" style="padding-bottom:40px"><div class="wrap">
   <div class="center">
     <div class="orn"><svg><use href="#lotus"/></svg></div>
     <h2>แค่สามขั้นตอน ที่เหลือให้ AI</h2>
     <p class="lead">คุณแค่ส่องภาพ ส่วนการอ่านภาพ จัดอันดับเลข และหาเหตุผล เราทำให้</p>
   </div>
   <div class="step"><div class="copy"><span class="num"><b>1</b>ขั้นที่หนึ่ง</span><h3>ส่องสิ่งที่คุณเห็น</h3><p>ถ่ายรูปป้าย ต้นไม้ ลวดลายวัด หรือของใกล้ตัว จะเลือกรูปจากคลังภาพก็ได้</p></div><div class="shot"><img src="img/step1-camera.webp" alt="หน้ากล้อง มีกรอบให้ถ่ายสิ่งที่เห็น ปุ่มถ่ายภาพ ปุ่มเลือกรูปในเครื่อง และปุ่มสลับกล้อง" width="562" height="1218" loading="lazy" decoding="async"></div></div>
-  <div class="step"><div class="copy"><span class="num"><b>2</b>ขั้นที่สอง</span><h3>ให้ AI อ่านภาพให้</h3><p>ตรวจจับตัวเลข รูปทรงที่คล้ายเลข และจำนวนวัตถุ แล้วจัดอันดับเลข 2 และ 3 หลัก</p></div><div class="shot"><img src="img/step2-analyzing.webp" alt="หน้ากำลังวิเคราะห์ภาพในเครื่อง มีแถบความคืบหน้า 70%" width="562" height="1218" loading="lazy" decoding="async"></div></div>
+  <div class="step"><div class="copy ind"><span class="num"><b>2</b>ขั้นที่สอง</span><h3>ให้ AI อ่านภาพให้</h3><p>ตรวจจับตัวเลข รูปทรงที่คล้ายเลข และจำนวนวัตถุ แล้วจัดอันดับเลข 2 และ 3 หลัก</p></div><div class="shot"><img src="img/step2-analyzing.webp" alt="หน้ากำลังวิเคราะห์ภาพในเครื่อง มีแถบความคืบหน้า 70%" width="562" height="1218" loading="lazy" decoding="async"></div></div>
   <div class="step"><div class="copy"><span class="num"><b>3</b>ขั้นที่สาม</span><h3>รู้ว่าทำไมเป็นเลขนี้</h3><p>ดูกรอบบนภาพที่ AI ใช้ตัดสิน คะแนนความคล้าย และกดดูสถิติย้อนหลังต่อได้ทันที</p><a class="more" href="#why">ดูตัวอย่างการอธิบายเลข →</a></div><div class="shot"><img src="img/step3-result.webp" alt="หน้าผลการสแกน เลข 71 ความคล้ายจากภาพ 28% พร้อมกรอบชี้ส่วนที่คล้ายเลข 1, 3 และ 7" width="562" height="1218" loading="lazy" decoding="async"></div></div>
 </div></section>
 
 <!-- 3 FEATURES -->
-<section id="features" style="background:linear-gradient(180deg,var(--cream),#F6ECFF)"><div class="wrap">
+<section id="features" style="background:linear-gradient(180deg,var(--cream),#F6ECFF);padding-top:40px"><div class="wrap">
   <div class="center"><h2>ในแอปมีอะไรบ้าง</h2><p class="lead">หกสิ่งที่ทำให้ LuckySnap ต่างจากการสุ่มเลขทั่วไป</p></div>
   <div class="cards">
     <div class="fc"><img class="ico" src="img/feature-explain.webp" alt="" width="120" height="120" loading="lazy" decoding="async"><h3>อธิบายได้ทุกเลข</h3><p>ทุกตัวเลขผูกกลับไปยังร่องรอยที่ปรากฏในภาพ ไม่มีเลขลอยๆ</p></div>
@@ -401,13 +403,13 @@ footer p{max-width:62ch;margin:0}
 
 <!-- 6 STATS + LIBRARY (alternating) -->
 <section><div class="wrap">
-  <div class="alt"><div class="copy"><h2>สถิติย้อนหลังที่ตรวจสอบได้</h2><p class="lead" style="margin-bottom:0">ดูว่าเลขที่สนใจเคยออกกี่ครั้ง ออกล่าสุดเมื่อไร ห่างมากี่งวด แยกจากคะแนนความคล้ายอย่างชัดเจน</p>
+  <div class="alt"><div class="copy ind"><h2>สถิติย้อนหลังที่ตรวจสอบได้</h2><p class="lead" style="margin-bottom:0">ดูว่าเลขที่สนใจเคยออกกี่ครั้ง ออกล่าสุดเมื่อไร ห่างมากี่งวด แยกจากคะแนนความคล้ายอย่างชัดเจน</p>
     <ul><li>ความถี่ 1, 3, 5 และ 10 ปี</li><li>เลขกลับ และอันดับเทียบเลขอื่น</li><li>ค้นหาสถิติของเลขใดก็ได้</li></ul></div>
     <div class="shot" style="max-width:340px"><img src="img/stats.webp" alt="หน้าสถิติย้อนหลัง ค้นหาเลข 71 แสดงว่าออกกี่ครั้งในช่วง 10 ปีล่าสุดและตั้งแต่ปี 2553 ถึง 2569" width="800" height="1199" loading="lazy" decoding="async"></div></div>
   <div class="alt flip"><div class="copy"><h2>ฝันเมื่อคืน ก็เป็นเลขได้</h2><p class="lead" style="margin-bottom:0">เล่าความฝันของคุณเป็นข้อความ AI จะช่วยตีความ แล้วบอกว่าเลขแต่ละตัวมาจากส่วนไหนของความฝัน</p>
     <ul><li>เล่าอิสระได้ถึง 500 ตัวอักษร</li><li>มีเหตุผลการตีความทุกเลข</li></ul></div>
     <div class="shot" style="max-width:340px"><img src="img/dream.webp" alt="หน้าเล่าความฝันของคุณ มีช่องพิมพ์ความฝันได้ถึง 500 ตัวอักษร และปุ่มทำนายเลข" width="800" height="1199" loading="lazy" decoding="async"></div></div>
-  <div class="alt"><div class="copy"><h2>เก็บเลขโปรดไว้ในที่เดียว</h2><p class="lead" style="margin-bottom:0">บันทึกเลขพร้อมรูปต้นฉบับ คะแนน และคำอธิบาย ย้อนดูประวัติการสแกนได้ทุกครั้ง</p>
+  <div class="alt"><div class="copy ind"><h2>เก็บเลขโปรดไว้ในที่เดียว</h2><p class="lead" style="margin-bottom:0">บันทึกเลขพร้อมรูปต้นฉบับ คะแนน และคำอธิบาย ย้อนดูประวัติการสแกนได้ทุกครั้ง</p>
     <ul><li>รายการโปรดและประวัติแยกแท็บ</li><li>แชร์การ์ดผลลัพธ์ให้เพื่อนได้</li></ul></div>
     <div class="shot" style="max-width:340px"><img src="img/saved.webp" alt="หน้าเลขของฉัน แสดงเลขที่บันทึกไว้ 39 และ 71 พร้อมรูปต้นฉบับ ความคล้ายจากภาพ และปุ่มแชร์ ดูภาพ ลบ" width="800" height="1199" loading="lazy" decoding="async"></div></div>
 </div></section>
