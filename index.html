@@ -224,11 +224,13 @@ footer p{max-width:62ch;margin:0}
 .js .story .step:nth-child(even).in .shot{animation-name:stepRL}
 .js .story .step.in .num b{animation:badge .8s var(--ease) .35s both}
 @media(max-width:920px){.js .story .step.in .copy,.js .story .step:nth-child(even).in .copy{animation-name:stepUp}.js .story .step.in .shot,.js .story .step:nth-child(even).in .shot{animation-name:stepUp}}
-.js .priv .priv-ico,.js .priv h2,.js .priv p{opacity:0}
+.js .priv .priv-ico,.js .priv h2,.js .priv p,.js .priv ul{opacity:0}
 .js .priv.in .priv-ico{animation:icoPop .9s var(--ease) both}
 .js .priv.in h2{animation:stepUp .8s var(--ease) .25s both}
-.js .priv.in p{animation:stepUp .8s var(--ease) .4s both}
-@media(prefers-reduced-motion:reduce){.js .priv .priv-ico,.js .priv h2,.js .priv p{opacity:1}.js .priv.in .priv-ico,.js .priv.in h2,.js .priv.in p{animation:none}.js .fc,.js .fc .ico,.js .story .step .copy,.js .story .step .shot,.js .story .step .num b{opacity:1}.js .story .step.in .copy,.js .story .step.in .shot,.js .story .step.in .num b{animation:none}.js .fc.in,.js .fc.in .ico{animation:none}.fc,.fc .ico{transition:none}.fc:hover{transform:none}.fc:hover .ico{transform:none}}
+.js .priv.in p.lead{animation:stepUp .8s var(--ease) .4s both}
+.js .priv.in ul{animation:stepUp .8s var(--ease) .55s both}
+.js .priv.in p.priv-note{animation:stepUp .8s var(--ease) .75s both}
+@media(prefers-reduced-motion:reduce){.js .priv .priv-ico,.js .priv h2,.js .priv p,.js .priv ul{opacity:1}.js .priv.in .priv-ico,.js .priv.in h2,.js .priv.in p,.js .priv.in ul{animation:none}.js .fc,.js .fc .ico,.js .story .step .copy,.js .story .step .shot,.js .story .step .num b{opacity:1}.js .story .step.in .copy,.js .story .step.in .shot,.js .story .step.in .num b{animation:none}.js .fc.in,.js .fc.in .ico{animation:none}.fc,.fc .ico{transition:none}.fc:hover{transform:none}.fc:hover .ico{transform:none}}
 .fc .slot svg{width:26px;height:26px;margin:0}
 .fc .slot small{display:none}
 .fc h3{font-size:20px;margin:0 0 6px;color:var(--deep)}.fc p{margin:0;color:var(--mute);font-size:16px}
@@ -250,8 +252,12 @@ footer p{max-width:62ch;margin:0}
 .priv-art .priv-ico{display:block;width:100%;height:100%;object-fit:cover}
 .priv-copy{padding-right:16px}
 .priv h2{margin:0 0 14px;text-align:left}
-.priv .lead{margin:0;text-align:left}
-@media(max-width:920px){.priv-card{grid-template-columns:1fr;gap:28px;padding:24px;border-radius:26px}.priv-art{max-width:240px;margin:0 auto;width:100%}.priv-copy{padding:0 4px 8px;text-align:center}.priv h2,.priv .lead{text-align:center}}
+.priv .lead{margin:0 0 14px;text-align:left}
+.priv ul{margin:0 0 18px;padding:0;list-style:none;display:grid;gap:12px;text-align:left}
+.priv li{display:flex;gap:12px;color:var(--mute);font-size:17px}
+.priv li::before{content:"";flex:none;width:9px;height:9px;margin-top:.7em;border-radius:50%;background:var(--amber)}
+.priv .priv-note{margin:0;font-family:var(--serif);font-weight:700;font-size:19px;color:var(--deep);text-align:left}
+@media(max-width:920px){.priv-card{grid-template-columns:1fr;gap:28px;padding:24px;border-radius:26px}.priv-art{max-width:240px;margin:0 auto;width:100%}.priv-copy{padding:0 4px 8px;text-align:center}.priv h2,.priv .lead,.priv .priv-note{text-align:center}}
 /* pricing */
 .price{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:860px;margin:0 auto}
 .pc{border-radius:28px;padding:34px;background:#fff;border:1px solid #EADFCB}
@@ -392,7 +398,9 @@ footer p{max-width:62ch;margin:0}
 <section style="background:linear-gradient(180deg,var(--cream),#F6ECFF);padding:30px 0 90px"><div class="wrap priv" data-reveal>
   <div class="priv-card">
     <div class="priv-art"><img class="priv-ico" src="img/privacy.webp" alt="ไอคอนโล่สีม่วงมีแม่กุญแจทองและตาที่ขีดฆ่า หมายถึงข้อมูลอยู่บนเครื่องของคุณ" width="512" height="531" loading="lazy" decoding="async"></div>
-    <div class="priv-copy"><h2>รูปของคุณ เป็นของคุณ</h2><p class="lead">การวิเคราะห์พื้นฐานทำอยู่บนเครื่องของคุณโดยไม่ส่งรูปออกไปไหน รูปจะถูกส่งออกเฉพาะเมื่อคุณเปิด Cloud AI แอปขอความยินยอมก่อนส่งภาพไปวิเคราะห์ทุกครั้งและเก็บข้อมูลเท่าที่จำเป็น</p></div>
+    <div class="priv-copy"><h2>รูปของคุณ เป็นของคุณ</h2><p class="lead">เราให้ความสำคัญกับความเป็นส่วนตัวของคุณ</p>
+      <ul><li>การวิเคราะห์ภาพพื้นฐานจะทำงานบนอุปกรณ์ของคุณโดยตรง โดยไม่มีการส่งรูปภาพออกไปภายนอก</li><li>หากคุณเลือกใช้ Cloud AI รูปภาพจะถูกส่งไปวิเคราะห์ก็ต่อเมื่อคุณให้ความยินยอมก่อนทุกครั้ง พร้อมทั้งเก็บรักษาข้อมูลเท่าที่จำเป็นเท่านั้น</li></ul>
+      <p class="priv-note">ความเป็นส่วนตัวของคุณ คือสิ่งที่เราใส่ใจเสมอ</p></div>
   </div>
 </div></section>
 
