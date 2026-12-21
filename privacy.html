@@ -33,7 +33,7 @@
 <p>server ของเราใช้บริการ Supabase โดยเก็บข้อมูลที่ศูนย์ข้อมูลในสิงคโปร์</p>
 
 <h2>3. Cloud AI (สำหรับสมาชิก Pro)</h2>
-<p>เมื่อคุณยินยอมและใช้ Cloud AI รูปที่คุณเลือก หรือข้อความที่คุณพิมพ์ใน Lucky Chat จะถูกส่งไปประมวลผลโดย Anthropic (โมเดล Claude) เพื่อสร้างผลลัพธ์ เราไม่เก็บรูปหรือข้อความเหล่านี้ไว้บน server ของเรา Anthropic ประมวลผลข้อมูลตามข้อกำหนดเชิงพาณิชย์ของ Anthropic ซึ่งระบุว่าจะไม่นำข้อมูลจาก API ไปฝึกโมเดล คุณปิดการใช้ Cloud AI ได้ทุกเมื่อในหน้าตั้งค่า</p>
+<p>เมื่อคุณยินยอมในแอปและใช้ Cloud AI แอปจะส่งข้อมูลต่อไปนี้ผ่าน server ของเราไปยัง Anthropic (โมเดล Claude) ซึ่งอยู่ในต่างประเทศ: (1) รูปที่คุณสแกน โดยย่อขนาดและลบข้อมูล EXIF และตำแหน่ง GPS ออกแล้ว และ (2) ข้อความที่คุณพิมพ์ใน Lucky Chat พร้อมตัวเลขและสถิติจากผลสแกนของคุณ ไม่ส่งรูปหรือข้อมูลอื่นในเครื่อง ข้อมูลนี้ใช้เพื่อหาตัวเลขและรูปทรงในภาพหรือตอบคำถามของคุณเท่านั้น ไม่ใช้เพื่อโฆษณา เราไม่เก็บรูปหรือข้อความเหล่านี้ไว้บน server ของเรา Anthropic ประมวลผลข้อมูลตามข้อกำหนดเชิงพาณิชย์ของ Anthropic ซึ่งระบุว่าจะไม่นำข้อมูลจาก API ไปฝึกโมเดล ซึ่งเป็นการคุ้มครองข้อมูลในระดับเดียวกับที่นโยบายนี้ให้ไว้ คุณปิดการใช้ Cloud AI และถอนความยินยอมได้ทุกเมื่อในหน้าตั้งค่า</p>
 
 <h2>4. การซื้อสมาชิก Pro</h2>
 <p>การชำระเงินทำผ่าน Apple ทั้งหมด เราไม่ได้รับข้อมูลบัตรหรือข้อมูลการชำระเงินของคุณ เราใช้ RevenueCat เพื่อตรวจสอบสถานะการสมัคร โดยส่งรหัสผู้ใช้แบบสุ่มและข้อมูลการซื้อ (สินค้า วันที่ วันหมดอายุ) ระหว่าง Apple, RevenueCat และ server ของเรา</p>
@@ -86,7 +86,7 @@
 <p>Our server runs on Supabase, with data stored in Singapore.</p>
 
 <h2>3. Cloud AI (Pro members)</h2>
-<p>When you agree to and use Cloud AI, the photo you choose or the text you type in Lucky Chat is sent to Anthropic (Claude models) to produce a result. We do not store these photos or messages on our server. Anthropic processes them under its commercial terms, which state that API data is not used to train its models. You can turn Cloud AI off at any time in Settings.</p>
+<p>When you agree in the app and use Cloud AI, the app sends the following through our server to Anthropic (Claude models), a provider outside Thailand: (1) the photo you scan, resized and with EXIF and GPS location removed, and (2) the question you type in Lucky Chat together with the numbers and statistics from your scan result. No other photos or data on your phone are sent. The data is used only to find digits and shapes in the photo or to answer your question, never for advertising. We do not store these photos or messages on our server. Anthropic processes them under its commercial terms, which state that API data is not used to train its models, a level of protection equal to what this policy gives. You can turn Cloud AI off and withdraw your consent at any time in Settings.</p>
 
 <h2>4. Pro purchases</h2>
 <p>All payments are handled by Apple; we never receive your card or payment details. We use RevenueCat to check subscription status, which shares your random user ID and purchase details (product, dates, expiry) between Apple, RevenueCat and our server.</p>
