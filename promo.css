@@ -1,0 +1,138 @@
+/* Motion layer for index.html. Everything here hangs off .js (script ran) or .cine (motion allowed);
+   without them the page is the plain static one in index.html. */
+.stage{display:none}
+.js .stage{display:block;position:fixed;inset:0;height:100vh;height:100lvh;z-index:-1;overflow:hidden;pointer-events:none;background:#FFF3DC}
+.stage>*{position:absolute}
+.stage .day,.stage .dark{inset:0}
+.stage .day{background:linear-gradient(180deg,#FFF3DC 0%,#FBE3CF 34%,#F3C6D9 66%,#CDB6F2 100%)}
+.stage .dark{opacity:var(--dusk,0);background:radial-gradient(70vmax 34vmax at 60% 100%,rgba(242,193,78,.34),transparent 70%),linear-gradient(180deg,#150733 0%,#2A1166 58%,#5B2BC4 100%)}
+.stage .glow{inset:0;opacity:var(--ember,0);background:linear-gradient(180deg,#4B1FA0 0%,#A2459E 42%,#F08A6B 74%,#FFD08A 100%)}
+.stage .sun{left:var(--sx,74%);top:42%;width:90vmax;height:90vmax;margin:-45vmax 0 0 -45vmax;border-radius:50%;
+  background:radial-gradient(closest-side,#FFF7DC 0 12%,rgba(255,231,163,.85) 26%,rgba(255,216,115,.25) 55%,transparent);
+  transform:translateY(calc(var(--dusk,0)*62vh));opacity:calc(1 - var(--dusk,0)*.75)}
+.stage canvas{inset:0;width:100%;height:100%}
+.stage .temple{bottom:-2px;z-index:0;color:#2A1166;transform:translateY(calc(24% + var(--dusk,0)*22%))}
+.stage .temple use{fill:#2A1166}
+.js,.js body{background:none}
+.js{background:#FFF3DC}
+.js main>section,.js main>.hero{background-color:var(--cream)}
+.js main>.hero{background:none}
+.js .hero .rays,.js .hero>.temple{display:none}
+.js #get{background:none}
+/* the first opaque section slides over the night like a sheet */
+.cine #features{border-radius:36px 36px 0 0}
+
+/* ---------- hero: a viewfinder made for trying ---------- */
+.hero.centered .wrap{display:grid;grid-template-columns:1.02fr 1fr;gap:40px;align-items:center;text-align:left;min-height:calc(100svh - 76px);padding-bottom:110px}
+.hero.centered{padding-top:76px}
+.hero.centered .hero-copy{margin:0;max-width:none;text-align:left}
+.hero.centered .hero-copy p.sub{margin-left:0}
+.hero.centered .cta,.hero.centered .strip{justify-content:flex-start}
+h1{line-height:1.3}
+.finder{display:grid;justify-items:center;gap:20px}
+.glass{position:relative;width:min(100%,470px,56svh);aspect-ratio:1}
+.glass i{position:absolute;width:46px;height:46px;border:4px solid var(--deep);transition:transform .5s var(--ease)}
+.glass i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0;border-radius:14px 0 0 0;--dx:1;--dy:1}
+.glass i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0;border-radius:0 14px 0 0;--dx:-1;--dy:1}
+.glass i:nth-child(3){right:0;bottom:0;border-left:0;border-top:0;border-radius:0 0 14px 0;--dx:-1;--dy:-1}
+.glass i:nth-child(4){left:0;bottom:0;border-right:0;border-top:0;border-radius:0 0 0 14px;--dx:1;--dy:-1}
+.glass.lock i{transform:translate(calc(var(--dx)*26px),calc(var(--dy)*26px))}
+.glass::after{content:"";position:absolute;inset:14px;border-radius:20px;background:#fff;opacity:0}
+.cine .glass.lock::after{animation:flash .55s ease-out}
+@keyframes flash{0%{opacity:0}18%{opacity:.8}100%{opacity:0}}
+.shoot{display:flex;align-items:center;gap:18px;width:min(100%,470px)}
+.shutter{flex:none;width:68px;height:68px;border-radius:50%;border:4px solid #fff;padding:0;cursor:pointer;color:var(--night);background:linear-gradient(180deg,#FFD873,#E9A23B);box-shadow:0 0 0 3px var(--deep),0 14px 24px -8px rgba(42,17,102,.55);display:grid;place-items:center;transition:transform .2s var(--ease)}
+.shutter svg{width:28px;height:28px}
+.shutter:hover{transform:scale(1.06)}.shutter:active{transform:scale(.9)}
+.shutter[aria-disabled=true]{cursor:progress}
+.read{margin:0;color:var(--deep);font-weight:500;line-height:1.55;min-height:3.1em;display:flex;align-items:center;gap:14px}
+.read b{font:700 50px/1 Prompt,sans-serif;color:var(--violet)}
+.cine .read b{animation:badge .7s var(--ease) both}
+.js .hero .hero-copy,.js .finder{opacity:var(--hero,1)}
+html:not(.js) .finder{display:none}
+.cine h1 .ln{display:block;animation:focusIn 1s var(--ease) both}
+.cine h1 .ln+.ln{animation-delay:.18s}
+@keyframes focusIn{from{opacity:0;filter:blur(16px);transform:scale(1.07)}to{opacity:1;filter:blur(0);transform:none}}
+h1 .ln{display:block;transform-origin:0 50%}
+
+/* ---------- three steps: one phone, driven by scroll ---------- */
+.scan,.spot{display:none}
+.cine #how{height:520vh;padding:0!important;background:none}
+.cine #how>.wrap{position:sticky;top:0;height:100vh;height:100svh;max-width:1240px;overflow:clip}
+.cine #how .center{position:absolute;left:24px;right:24px;top:50%;transform:translateY(-50%) scale(calc(1 + (1 - var(--o,1))*.12));opacity:var(--o,1);visibility:var(--v,visible)}
+.cine #how .center h2{color:#fff}.cine #how .center .lead{color:#E7DCFF;margin-bottom:0}
+.cine .story .step{display:contents}
+.cine .story .step .copy{animation:none!important;position:absolute;left:24px;top:50%;width:min(400px,33%);padding:0;opacity:var(--o,0);visibility:var(--v,hidden);transform:translateY(calc(-50% + var(--y,0px)))}
+.cine .story .step .num b{animation:none!important;opacity:1}
+.cine .story .step .num{color:var(--gold-hi)}.cine .story .step .num b{background:var(--gold);color:var(--night)}
+.cine .story .step h3{color:#fff;font-size:clamp(28px,3.4vw,44px);line-height:1.35}.cine .story .step p{color:#E7DCFF}
+.cine .story .more{color:var(--gold-hi)}
+.cine .story .step .shot,.scan{--h:min(74svh,640px);position:absolute;top:50%;left:51%;height:var(--h);width:calc(var(--h)*.4614);max-width:none;margin:0;transform:translate(-50%,-50%) perspective(1100px) translateY(var(--py,60vh)) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg))}
+.cine .story .step .shot{animation:none!important;opacity:1;border-radius:36px;background:var(--night)}
+.cine .story .step .shot img{height:100%;object-fit:cover}
+.cine .story .step:nth-child(3) .shot,.cine .story .step:nth-child(4) .shot{clip-path:inset(0 0 calc(100% - var(--w,0)*100%) 0);box-shadow:none}
+.cine .scan{display:block;opacity:var(--on,0);pointer-events:none}
+.scan::before{content:"";position:absolute;left:-26px;right:-26px;top:calc(var(--w,0)*100%);height:4px;margin-top:-2px;border-radius:4px;background:#FFF3C4;box-shadow:0 0 18px 4px #F2C14E,0 0 60px 14px rgba(242,193,78,.55)}
+.cine .spot{display:block;position:absolute;pointer-events:none}
+.cine .spot.head{left:50%;top:50%;width:min(860px,94%);height:min(420px,56svh);transform:translate(-50%,-50%)}
+.cine .spot.dust{right:0;top:50%;width:31%;height:52svh;transform:translateY(-50%)}
+
+/* ---------- features: autofocus frame hops between cards ---------- */
+.cards{position:relative}
+.af{display:none}
+.cine .af{display:block;position:absolute;left:0;top:0;z-index:2;pointer-events:none;opacity:0;transition:transform .55s var(--ease),width .55s var(--ease),height .55s var(--ease),opacity .3s}
+.cine .af.on{opacity:1}
+.af::before,.mark::before{content:"";position:absolute;inset:-11px;--c:var(--violet);--l:26px;--t:4px;
+  background:linear-gradient(var(--c) 0 0) 0 0/var(--l) var(--t),linear-gradient(var(--c) 0 0) 0 0/var(--t) var(--l),linear-gradient(var(--c) 0 0) 100% 0/var(--l) var(--t),linear-gradient(var(--c) 0 0) 100% 0/var(--t) var(--l),linear-gradient(var(--c) 0 0) 0 100%/var(--l) var(--t),linear-gradient(var(--c) 0 0) 0 100%/var(--t) var(--l),linear-gradient(var(--c) 0 0) 100% 100%/var(--l) var(--t),linear-gradient(var(--c) 0 0) 100% 100%/var(--t) var(--l);background-repeat:no-repeat}
+.cine .af.hit::before{animation:lockOn .5s var(--ease)}
+@keyframes lockOn{from{inset:-26px}to{inset:-11px}}
+
+/* ---------- why: a spotlight walks over the real result ---------- */
+.why .shot{position:relative}
+.mark{display:none}
+.js .mark{display:block;position:absolute;left:var(--l,43%);top:var(--t,29%);width:var(--w,10%);height:var(--h,18%);border-radius:6px;box-shadow:0 0 0 900px rgba(20,7,51,.62);transition:left .8s var(--ease),top .8s var(--ease),width .8s var(--ease),height .8s var(--ease)}
+.js .mark::before{inset:-5px;--c:var(--gold);--l:14px;--t:3px}
+.mark span{position:absolute;left:50%;top:calc(100% + 12px);transform:translateX(-50%);white-space:nowrap;background:var(--gold);color:var(--night);font-weight:600;font-size:14px;line-height:1;padding:7px 11px;border-radius:9px}
+.js .why .notes li{transition:opacity .5s,transform .6s var(--ease);opacity:.62}
+.js .why .notes li.on{opacity:1;transform:translateX(10px)}
+
+/* ---------- screenshots develop under a scan line ---------- */
+.cine .alt .shot.dev{position:relative;background:linear-gradient(160deg,#3B1A7A,#1E0B45)}
+.cine .shot.dev img{clip-path:inset(0 0 100% 0)}
+.cine .shot.dev::after{content:"";position:absolute;left:0;right:0;top:0;height:4px;opacity:0;background:#FFF3C4;box-shadow:0 0 16px 4px #F2C14E}
+.cine .shot.dev.in img{animation:develop 1.5s cubic-bezier(.6,0,.2,1) .1s both}
+.cine .shot.dev.in::after{animation:sweep 1.5s cubic-bezier(.6,0,.2,1) .1s both}
+@keyframes develop{to{clip-path:inset(0)}}
+@keyframes sweep{0%{top:0;opacity:1}92%{opacity:1}100%{top:100%;opacity:0}}
+
+/* ---------- closing: the dust gathers into the lotus again ---------- */
+.bloom{display:none}
+.js .bloom{display:block;width:min(300px,62vw);aspect-ratio:1.25;margin:0 auto 18px}
+.js #get{padding-top:90px}.js #get .orn{display:none}
+
+@media(max-width:920px){
+  .hero.centered .wrap{grid-template-columns:minmax(0,1fr);gap:0;text-align:center;padding-bottom:130px;min-height:0}
+  .hero.centered{padding-top:92px}
+  .js .hero.centered .hero-copy{display:contents}
+  .js .hero .hero-copy>*{opacity:var(--hero,1)}
+  .hero.centered h1{order:1;margin-bottom:18px;text-align:center}h1 .ln{transform-origin:50% 50%}
+  .finder{order:2;margin-bottom:26px;gap:16px}
+  .hero.centered .sub{order:3}.hero.centered .cta{order:4;justify-content:center}.hero.centered .fine{order:5}.hero.centered .strip{order:6;justify-content:center}
+  .hero.centered .hero-copy p.sub{margin-left:auto;margin-right:auto}
+  .glass{width:min(74vw,38svh,420px)}.shoot{width:auto;max-width:330px;text-align:left}
+  .shutter{width:60px;height:60px}.read b{font-size:42px}
+  .stage{--sx:50%}
+  .stage .temple{width:200%;left:-50%}
+  .cine .story .step .copy{left:24px;right:24px;width:auto;top:max(40px,6svh);transform:translateY(var(--y,0px));text-align:left}
+  .cine .story .step .copy p{margin-left:0;margin-right:0;font-size:17px}
+  .cine .story .step h3{margin:8px 0 6px}
+  .cine .story .step .shot,.scan{--h:min(54svh,540px);top:auto;bottom:24px;left:34%;transform:translateX(-50%) perspective(900px) translateY(var(--py,60vh)) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg))}
+  .cine .story .step .shot{border-radius:26px;border-width:5px}
+  .cine .spot.dust{right:12px;top:auto;bottom:16svh;width:34%;height:30svh;transform:none}
+  .js .why .notes li{opacity:1;transform:none}
+}
+@media(prefers-reduced-motion:reduce){.glass i,.mark,.shutter,.js .why .notes li{transition:none!important}}
+@media(min-width:921px) and (max-height:760px){
+  .stage .temple{transform:translateY(calc(52% + var(--dusk,0)*8%))}
+  .hero.centered .wrap{padding-bottom:70px}.hero.centered h1{font-size:clamp(38px,8.4vh,60px);margin-bottom:14px}.hero.centered p.sub{margin-bottom:22px}
+}
