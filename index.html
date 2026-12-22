@@ -314,7 +314,8 @@ footer p{max-width:62ch;margin:0}
 .side-shot{position:absolute;width:230px;border-radius:30px;overflow:hidden;border:6px solid #fff;box-shadow:0 30px 50px -20px rgba(42,17,102,.45),0 8px 16px -6px rgba(42,17,102,.2);animation:up 1.1s var(--ease) .24s both}
 .side-shot img{width:100%;height:auto;display:block}
 </style>
-<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="promo.css">
+<script>document.documentElement.classList.add("js");if(!matchMedia("(prefers-reduced-motion:reduce)").matches)document.documentElement.classList.add("cine")</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -327,6 +328,8 @@ footer p{max-width:62ch;margin:0}
   </defs>
 </svg>
 
+<div class="stage" aria-hidden="true"><div class="day"></div><div class="glow"></div><div class="dark"></div><div class="sun"></div><svg class="temple" viewBox="0 0 1440 220"><use href="#temple"/></svg><canvas></canvas></div>
+
 <header><div class="wrap">
   <a class="logo" href="#top"><img class="logo-img" src="img/logo-lotus-128.webp" width="40" height="40" alt="" decoding="async">LuckySnap AI</a>
   <nav aria-label="หลัก"><a href="#how">วิธีใช้</a><a href="#features">ฟีเจอร์</a><a href="#price">ราคา</a><a href="common-questions.html">คำถาม</a><a href="#support">ติดต่อ</a><a class="btn" href="#get">รับแอป</a></nav>
@@ -338,7 +341,7 @@ footer p{max-width:62ch;margin:0}
   <div class="rays" aria-hidden="true"></div>
   <div class="wrap">
     <div class="hero-copy">
-      <h1>ส่องสิ่งที่เห็น<br>ให้เป็น<span class="g">เลขมงคล</span></h1>
+      <h1><span class="ln">ส่องสิ่งที่เห็น</span> <span class="ln">ให้เป็น<span class="g">เลขมงคล</span></span></h1>
       <p class="sub">เพราะทุกภาพ มีเรื่องราวซ่อนอยู่! แค่เปิดกล้อง แล้วส่องสิ่งรอบตัว ให้ LuckySnap AI อ่านตัวเลข รูปทรง และลวดลาย พร้อมถอดรหัสและบอกว่าเห็นอะไรตรงไหน</p>
       <div class="cta">
         <a class="btn" href="#get">ดาวน์โหลดแอป <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -353,10 +356,12 @@ footer p{max-width:62ch;margin:0}
         <span>ไทย · EN</span>
       </div>
     </div>
-    <div class="fan">
-      <div class="side-shot a"><img src="img/hero-camera.webp" alt="หน้ากล้อง ถ่ายรูปสิ่งที่เห็น หรือเลือกรูปจากคลังภาพ" width="562" height="1218" decoding="async"></div>
-      <div class="card-hero b"><img src="img/step3-result.webp" alt="หน้าผลการสแกน เลข 71 ความคล้ายจากภาพ 28% พร้อมคำอธิบายจากรูปทรงและกรอบชี้เลข 1, 3 และ 7" width="562" height="1218" decoding="async"></div>
-      <div class="side-shot c"><img src="img/hero-analyzing.webp" alt="หน้ากำลังวิเคราะห์ภาพในเครื่อง มีแถบความคืบหน้า 70%" width="562" height="1218" decoding="async"></div>
+    <div class="finder">
+      <div class="glass" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="shoot">
+        <button class="shutter" type="button" aria-label="ส่องภาพตัวอย่าง"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
+        <p class="read" aria-live="polite"><span>ดอกบัวบาน ลองกดส่องดู</span></p>
+      </div>
     </div>
   </div>
   <svg class="temple" viewBox="0 0 1440 220" aria-hidden="true"><use href="#temple" fill="#2A1166"/></svg>
@@ -372,6 +377,7 @@ footer p{max-width:62ch;margin:0}
   <div class="step"><div class="copy"><span class="num"><b>1</b>ขั้นที่หนึ่ง</span><h3>ส่องสิ่งที่คุณเห็น</h3><p>ถ่ายรูปป้าย ต้นไม้ ลวดลายวัด หรือของใกล้ตัว จะเลือกรูปจากคลังภาพก็ได้</p></div><div class="shot"><img src="img/step1-camera.webp" alt="หน้ากล้อง มีกรอบให้ถ่ายสิ่งที่เห็น ปุ่มถ่ายภาพ ปุ่มเลือกรูปในเครื่อง และปุ่มสลับกล้อง" width="562" height="1218" loading="lazy" decoding="async"></div></div>
   <div class="step"><div class="copy ind"><span class="num"><b>2</b>ขั้นที่สอง</span><h3>ให้ AI อ่านภาพให้</h3><p>ตรวจจับตัวเลข รูปทรงที่คล้ายเลข และจำนวนวัตถุ แล้วจัดอันดับเลข 2 และ 3 หลัก</p></div><div class="shot"><img src="img/step2-analyzing.webp" alt="หน้ากำลังวิเคราะห์ภาพในเครื่อง มีแถบความคืบหน้า 70%" width="562" height="1218" loading="lazy" decoding="async"></div></div>
   <div class="step"><div class="copy"><span class="num"><b>3</b>ขั้นที่สาม</span><h3>รู้ว่าทำไมเป็นเลขนี้</h3><p>ดูกรอบบนภาพที่ AI ใช้ตัดสิน คะแนนความคล้าย และกดดูสถิติย้อนหลังต่อได้ทันที</p><a class="more" href="#why">ดูตัวอย่างการอธิบายเลข →</a></div><div class="shot"><img src="img/step3-result.webp" alt="หน้าผลการสแกน เลข 71 ความคล้ายจากภาพ 28% พร้อมกรอบชี้ส่วนที่คล้ายเลข 1, 3 และ 7" width="562" height="1218" loading="lazy" decoding="async"></div></div>
+  <div class="scan" aria-hidden="true"></div><div class="spot head" aria-hidden="true"></div><div class="spot dust" aria-hidden="true"></div>
 </div></section>
 
 <!-- 3 FEATURES -->
@@ -384,6 +390,7 @@ footer p{max-width:62ch;margin:0}
     <div class="fc"><img class="ico" src="img/feature-chat.webp" alt="" width="120" height="120" loading="lazy" decoding="async"><h3>แชตถาม AI</h3><p>ถามว่าทำไมถึงได้เลขนี้ เลขไหนออกบ่อย มีเลขอื่นๆอีกไหม ทำไมถึงได้ความคล้ายเท่านี้</p></div>
     <div class="fc"><img class="ico" src="img/feature-stats.webp" alt="" width="120" height="120" loading="lazy" decoding="async"><h3>สถิติที่ตรวจสอบแล้ว</h3><p>ความถี่ 1, 3, 5 และ 10 ปี เลขกลับ และอันดับ จากข้อมูลจริง</p></div>
     <div class="fc"><img class="ico" src="img/feature-save.webp" alt="" width="120" height="120" loading="lazy" decoding="async"><h3>เก็บและแชร์</h3><p>บันทึกเลขเด็ดพร้อมรูป และแชร์การ์ดอวดเพื่อนได้</p></div>
+    <div class="af" aria-hidden="true"></div>
   </div>
 </div></section>
 
@@ -397,7 +404,7 @@ footer p{max-width:62ch;margin:0}
         <li style="display:grid;grid-template-columns:52px 1fr;gap:16px"><span class="k">%</span><div><h3>ความคล้าย 28%</h3><p>คือความคล้ายของสิ่งที่เห็นกับรูปตัวเลข ไม่ใช่โอกาสถูกรางวัล</p></div></li>
       </ul>
       <span class="pill">ความคล้ายจากภาพ ≠ สถิติย้อนหลัง ≠ โอกาสในอนาคต</span></div>
-    <div class="shot" style="max-width:300px"><img src="img/step3-result.webp" alt="หน้าผลการสแกน เลข 71 ความคล้ายจากภาพ 28% พร้อมกรอบชี้ส่วนที่คล้ายเลข 1, 3 และ 7" width="562" height="1218" loading="lazy" decoding="async"></div>
+    <div class="shot" style="max-width:300px"><img src="img/step3-result.webp" alt="หน้าผลการสแกน เลข 71 ความคล้ายจากภาพ 28% พร้อมกรอบชี้ส่วนที่คล้ายเลข 1, 3 และ 7" width="562" height="1218" loading="lazy" decoding="async"><div class="mark" aria-hidden="true"><span></span></div></div>
   </div>
 </div></section>
 
@@ -405,13 +412,13 @@ footer p{max-width:62ch;margin:0}
 <section><div class="wrap">
   <div class="alt"><div class="copy ind"><h2>สถิติย้อนหลังที่ตรวจสอบได้</h2><p class="lead" style="margin-bottom:0">ดูว่าเลขที่สนใจเคยออกกี่ครั้ง ออกล่าสุดเมื่อไร ห่างมากี่งวด แยกจากคะแนนความคล้ายอย่างชัดเจน</p>
     <ul><li>ความถี่ 1, 3, 5 และ 10 ปี</li><li>เลขกลับ และอันดับเทียบเลขอื่น</li><li>ค้นหาสถิติของเลขใดก็ได้</li></ul></div>
-    <div class="shot" style="max-width:340px"><img src="img/stats.webp" alt="หน้าสถิติย้อนหลัง ค้นหาเลข 71 แสดงว่าออกกี่ครั้งในช่วง 10 ปีล่าสุดและตั้งแต่ปี 2553 ถึง 2569" width="800" height="1199" loading="lazy" decoding="async"></div></div>
+    <div class="shot dev" style="max-width:340px"><img src="img/stats.webp" alt="หน้าสถิติย้อนหลัง ค้นหาเลข 71 แสดงว่าออกกี่ครั้งในช่วง 10 ปีล่าสุดและตั้งแต่ปี 2553 ถึง 2569" width="800" height="1199" loading="lazy" decoding="async"></div></div>
   <div class="alt flip"><div class="copy"><h2>ฝันเมื่อคืน ก็เป็นเลขได้</h2><p class="lead" style="margin-bottom:0">เล่าความฝันของคุณเป็นข้อความ AI จะช่วยตีความ แล้วบอกว่าเลขแต่ละตัวมาจากส่วนไหนของความฝัน</p>
     <ul><li>เล่าอิสระได้ถึง 500 ตัวอักษร</li><li>มีเหตุผลการตีความทุกเลข</li></ul></div>
-    <div class="shot" style="max-width:340px"><img src="img/dream.webp" alt="หน้าเล่าความฝันของคุณ มีช่องพิมพ์ความฝันได้ถึง 500 ตัวอักษร และปุ่มทำนายเลข" width="800" height="1199" loading="lazy" decoding="async"></div></div>
+    <div class="shot dev" style="max-width:340px"><img src="img/dream.webp" alt="หน้าเล่าความฝันของคุณ มีช่องพิมพ์ความฝันได้ถึง 500 ตัวอักษร และปุ่มทำนายเลข" width="800" height="1199" loading="lazy" decoding="async"></div></div>
   <div class="alt"><div class="copy ind"><h2>เก็บเลขโปรดไว้ในที่เดียว</h2><p class="lead" style="margin-bottom:0">บันทึกเลขพร้อมรูปต้นฉบับ คะแนน และคำอธิบาย ย้อนดูประวัติการสแกนได้ทุกครั้ง</p>
     <ul><li>รายการโปรดและประวัติแยกแท็บ</li><li>แชร์การ์ดผลลัพธ์ให้เพื่อนได้</li></ul></div>
-    <div class="shot" style="max-width:340px"><img src="img/saved.webp" alt="หน้าเลขของฉัน แสดงเลขที่บันทึกไว้ 39 และ 71 พร้อมรูปต้นฉบับ ความคล้ายจากภาพ และปุ่มแชร์ ดูภาพ ลบ" width="800" height="1199" loading="lazy" decoding="async"></div></div>
+    <div class="shot dev" style="max-width:340px"><img src="img/saved.webp" alt="หน้าเลขของฉัน แสดงเลขที่บันทึกไว้ 39 และ 71 พร้อมรูปต้นฉบับ ความคล้ายจากภาพ และปุ่มแชร์ ดูภาพ ลบ" width="800" height="1199" loading="lazy" decoding="async"></div></div>
 </div></section>
 
 <!-- 7 PRIVACY -->
@@ -437,6 +444,7 @@ footer p{max-width:62ch;margin:0}
 <!-- 10 CLOSING -->
 <section id="get" class="final">
   <div class="wrap">
+    <div class="bloom" aria-hidden="true"></div>
     <div class="orn" style="color:var(--gold)"><svg><use href="#lotus"/></svg></div>
     <h2>ภาพถัดไปของคุณ<br>อาจมีเรื่องเล่าซ่อนอยู่</h2>
     <p>LuckySnap AI กำลังจะเปิดให้ดาวน์โหลดบน iPhone และ Android ขอให้ทุกท่านพบแต่สิ่งดีๆ</p>
@@ -473,4 +481,5 @@ if(!("IntersectionObserver" in window)){c.forEach(function(e){e.classList.add("i
 var o=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");o.unobserve(x.target)}})},{threshold:.25,rootMargin:"0px 0px -6% 0px"});
 c.forEach(function(e){o.observe(e)});})();
 </script>
+<script src="promo.js" defer></script>
 </body></html>
