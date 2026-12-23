@@ -2,6 +2,7 @@
    without them the page is the plain static one in index.html. */
 .stage{display:none}
 .js .stage{display:block;position:fixed;inset:0;height:100vh;height:100lvh;z-index:-1;overflow:hidden;pointer-events:none;background:#FFF3DC}
+.stage.off{visibility:hidden}
 .stage>*{position:absolute}
 .stage .day,.stage .dark{inset:0}
 .stage .day{background:linear-gradient(180deg,#FFF3DC 0%,#FBE3CF 34%,#F3C6D9 66%,#CDB6F2 100%)}
@@ -82,12 +83,14 @@ h1 .ln{display:block;transform-origin:0 50%}
 /* ---------- features: autofocus frame hops between cards ---------- */
 .cards{position:relative}
 .af{display:none}
-.cine .af{display:block;position:absolute;left:0;top:0;z-index:2;pointer-events:none;opacity:0;transition:transform .55s var(--ease),width .55s var(--ease),height .55s var(--ease),opacity .3s}
+.cine .af{display:block;position:absolute;left:0;top:0;z-index:2;pointer-events:none;opacity:0;will-change:transform;transition:transform .55s var(--ease),opacity .3s}
+/* only the card in focus lifts its icon; six endless animations at once are heavy on tablets */
+.cine .fc.in .ico{animation:icoPop .8s var(--ease) calc(var(--i,0)*110ms + 220ms) both}
+.cine .fc .ico{transition:transform .5s var(--ease)}
+.cine .fc.focus .ico{transform:translateY(-5px) scale(1.07)}
 .cine .af.on{opacity:1}
 .af::before,.mark::before{content:"";position:absolute;inset:-11px;--c:var(--violet);--l:26px;--t:4px;
   background:linear-gradient(var(--c) 0 0) 0 0/var(--l) var(--t),linear-gradient(var(--c) 0 0) 0 0/var(--t) var(--l),linear-gradient(var(--c) 0 0) 100% 0/var(--l) var(--t),linear-gradient(var(--c) 0 0) 100% 0/var(--t) var(--l),linear-gradient(var(--c) 0 0) 0 100%/var(--l) var(--t),linear-gradient(var(--c) 0 0) 0 100%/var(--t) var(--l),linear-gradient(var(--c) 0 0) 100% 100%/var(--l) var(--t),linear-gradient(var(--c) 0 0) 100% 100%/var(--t) var(--l);background-repeat:no-repeat}
-.cine .af.hit::before{animation:lockOn .5s var(--ease)}
-@keyframes lockOn{from{inset:-26px}to{inset:-11px}}
 
 /* ---------- why: a spotlight walks over the real result ---------- */
 .why .shot{position:relative}

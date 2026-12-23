@@ -7,6 +7,13 @@
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const ramp = (v, a, b) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
 
+  // Write a CSS variable only when it changed, so a scroll that changes nothing repaints nothing
+  const kept = new WeakMap();
+  const put = (el, k, v) => {
+    let m = kept.get(el); if (!m) kept.set(el, m = {});
+    v = String(v); if (m[k] !== v) { m[k] = v; el.style.setProperty(k, v); }
+  };
+
   /* ---------- shapes: drawn once on a small canvas, then sampled into points ---------- */
   const S = 320;
   const digits = (g, list) => {
@@ -59,7 +66,7 @@
     n1(g) { digits(g, [['1', 160, 160, 310]]); },
     n71(g) { digits(g, [['71', 160, 160, 270]]); },
   };
-  const N = innerWidth <= 920 ? 6000 : 11000, cache = {};
+  const N = innerWidth <= 920 ? 6000 : matchMedia('(pointer:coarse)').matches ? 7000 : 11000, cache = {};
   function points(name) {
     if (cache[name]) return cache[name];
     const c = document.createElement('canvas'); c.width = c.height = S;
@@ -236,7 +243,7 @@ gl_FragColor=vec4(col.rgb*a,a*(1.-dark*.3));}`;
     notes.forEach((n, j) => n.classList.toggle('on', j === i));
   }
   notes.forEach((n, i) => { n.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { held = true; setMark(i); } }); n.addEventListener('pointerleave', () => { held = false; }); });
-  const fade = (el, o) => { el.style.setProperty('--o', o.toFixed(3)); el.style.setProperty('--v', o > .01 ? 'visible' : 'hidden'); };
+  const fade = (el, o) => { put(el, '--o', o.toFixed(3)); put(el, '--v', o > .01 ? 'visible' : 'hidden'); };
 
   // Tabbing to a link inside a step brings that step on screen
   copies.forEach((c, i) => c.addEventListener('focusin', () => {
@@ -248,24 +255,26 @@ gl_FragColor=vec4(col.rgb*a,a*(1.-dark*.3));}`;
     const vh = innerHeight, gone = clamp(1 - hero.getBoundingClientRect().bottom / vh), g = get.getBoundingClientRect(), closing = g.top < vh && g.bottom > 0;
     const y = whyShot.getBoundingClientRect(), h = how.getBoundingClientRect(), q = calm ? 0 : clamp(-h.top / Math.max(1, h.height - vh));
     night = closing ? 1 : calm ? 0 : ramp(gone, .15, .8);
-    root.style.setProperty('--dusk', ramp(night, .35, 1).toFixed(3));
-    root.style.setProperty('--ember', ramp(night, 0, .5).toFixed(3));
-    root.style.setProperty('--hero', calm ? 1 : (1 - ramp(gone, .15, .5)).toFixed(3));
+    put(stage, '--dusk', ramp(night, .35, 1).toFixed(3));
+    put(stage, '--ember', ramp(night, 0, .5).toFixed(3));
+    put(hero, '--hero', calm ? 1 : (1 - ramp(gone, .15, .5)).toFixed(3));
     hero.classList.toggle('gone', !calm && gone > .5);
     if (!calm) {
       fade(head, ramp(gone, .55, .85) * (1 - ramp(q, .1, .15)));
       copies.forEach((c, i) => {
         const a = CUT[i], b = CUT[i + 1], o = ramp(q, a, a + .04) * (1 - ramp(q, b - .05, b - .01));
-        fade(c, o); c.style.setProperty('--y', `${(1 - o) * (q < (a + b) / 2 ? 40 : -40)}px`);
+        fade(c, o); put(c, '--y', `${(1 - o) * (q < (a + b) / 2 ? 40 : -40)}px`);
       });
       const w2 = ramp(q, .38, .49), w3 = ramp(q, .64, .75), w = w3 > 0 ? w3 : w2;
-      shots[1].style.setProperty('--w', w2); shots[2].style.setProperty('--w', w3);
-      scan.style.setProperty('--w', w); scan.style.setProperty('--on', w > 0 && w < 1 ? 1 : 0);
-      how.style.setProperty('--py', `${(1 - ramp(q, .11, .22)) * 100}vh`);
-      how.style.setProperty('--ry', `${(-17 + 32 * ramp(q, .15, .8)).toFixed(2)}deg`);
-      how.style.setProperty('--rx', `${(4 * Math.sin(q * 7)).toFixed(2)}deg`);
+      put(shots[1], '--w', w2); put(shots[2], '--w', w3);
+      put(scan, '--w', w); put(scan, '--on', w > 0 && w < 1 ? 1 : 0);
+      put(how, '--py', `${(1 - ramp(q, .11, .22)) * 100}vh`);
+      put(how, '--ry', `${(-17 + 32 * ramp(q, .15, .8)).toFixed(2)}deg`);
+      put(how, '--rx', `${(4 * Math.sin(q * 7)).toFixed(2)}deg`);
     }
     live = closing || (calm ? gone < 1 : h.bottom > 0);
+    stage.classList.toggle('off', !live);
+    if (!calm) followCards(vh);
     if (closing) { where = 'end'; settle('lotus', bloom); }
     else if (calm || gone < .5) { where = 'hero'; settle(heroShape, glass); }
     else if (live) {
@@ -281,7 +290,8 @@ gl_FragColor=vec4(col.rgb*a,a*(1.-dark*.3));}`;
   const ptr = [-999, -999]; let last = performance.now(), stir = 0, lastY = scrollY, W = 0, H = 0, dpr = 1;
   function resize() {
     if (!gl) return;
-    dpr = Math.min(devicePixelRatio || 1, 2); W = canvas.clientWidth; H = canvas.clientHeight;
+    W = canvas.clientWidth; H = canvas.clientHeight;
+    dpr = Math.min(devicePixelRatio || 1, 2, Math.max(1, Math.sqrt(2.6e6 / (W * H)))); // cap the pixels on big Retina screens
     const w = Math.round(W * dpr), h = Math.round(H * dpr);
     if (canvas.width === w && canvas.height === h) return; // phones fire resize whenever the address bar moves
     canvas.width = w; canvas.height = h; gl.viewport(0, 0, canvas.width, canvas.height); dirty = true;
@@ -307,23 +317,35 @@ gl_FragColor=vec4(col.rgb*a,a*(1.-dark*.3));}`;
   }
 
   /* ---------- features: the autofocus frame ---------- */
-  const cards = $$('.cards .fc'), af = $('.af');
+  const cards = $$('.cards .fc'), grid = $('.cards'), af = $('.af');
+  let focused = null, hovering = false;
   function focusCard(c) {
-    if (!c || af.target === c) return; af.target = c;
-    Object.assign(af.style, { transform: `translate(${c.offsetLeft}px,${c.offsetTop}px)`, width: c.offsetWidth + 'px', height: c.offsetHeight + 'px' });
-    af.classList.add('on'); af.classList.remove('hit'); void af.offsetWidth; af.classList.add('hit');
+    if (!c || focused === c) return;
+    if (focused) focused.classList.remove('focus');
+    focused = c; c.classList.add('focus');
+    Object.assign(af.style, { transform: `translate3d(${c.offsetLeft}px,${c.offsetTop}px,0)`, width: c.offsetWidth + 'px', height: c.offsetHeight + 'px' });
+    af.classList.add('on');
+  }
+  // Scrolling walks through the six cards in order, on any screen; a mouse can still point at one
+  function followCards(vh) {
+    const g = grid.getBoundingClientRect();
+    if (g.bottom < 0 || g.top > vh || hovering) return;
+    const oneColumn = cards[1].offsetTop > cards[0].offsetTop;
+    const p = ((oneColumn ? .5 : .72) * vh - g.top) / (g.height * (oneColumn ? 1 : .92));
+    focusCard(cards[Math.floor(clamp(p, 0, .999) * cards.length)]);
   }
   if (!calm) {
-    cards.forEach(c => c.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') focusCard(c); }));
-    const mid = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && (innerWidth <= 920 || !af.target)) focusCard(e.target); }), { rootMargin: '-48% 0px -48% 0px' });
-    cards.forEach(c => mid.observe(c));
+    cards.forEach(c => {
+      c.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hovering = true; focusCard(c); } });
+      c.addEventListener('pointerleave', () => { hovering = false; });
+    });
     const dev = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); dev.unobserve(e.target); } }), { threshold: .3 });
     $$('.shot.dev').forEach(s => dev.observe(s));
   }
 
   let queued = false;
   addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; onScroll(); }); } }, { passive: true });
-  addEventListener('resize', () => { resize(); onScroll(); const c = af.target; af.target = null; focusCard(c); });
+  addEventListener('resize', () => { resize(); onScroll(); const c = focused; focused = null; focusCard(c); });
   (async () => {
     try { await Promise.race([document.fonts.load('700 40px Prompt', '0123456789'), new Promise(r => setTimeout(r, 2500))]); } catch (e) { /* system digits */ }
     if (initGL()) { resize(); requestAnimationFrame(frame); }
