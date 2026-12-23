@@ -7,6 +7,13 @@
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const ramp = (v, a, b) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
 
+  // Write a CSS variable only when it changed, so a scroll that changes nothing repaints nothing
+  const kept = new WeakMap();
+  const put = (el, k, v) => {
+    let m = kept.get(el); if (!m) kept.set(el, m = {});
+    v = String(v); if (m[k] !== v) { m[k] = v; el.style.setProperty(k, v); }
+  };
+
   /* ---------- shapes: drawn once on a small canvas, then sampled into points ---------- */
   const S = 320;
   const digits = (g, list) => {
@@ -59,7 +66,7 @@
     n1(g) { digits(g, [['1', 160, 160, 310]]); },
     n71(g) { digits(g, [['71', 160, 160, 270]]); },
   };
-  const N = innerWidth <= 920 ? 6000 : 11000, cache = {};
+  const N = innerWidth <= 920 ? 6000 : matchMedia('(pointer:coarse)').matches ? 7000 : 11000, cache = {};
   function points(name) {
     if (cache[name]) return cache[name];
     const c = document.createElement('canvas'); c.width = c.height = S;
@@ -112,8 +119,15 @@ void main(){float d=length(gl_PointCoord-.5)*2.;float a=col.a*mix(1.-smoothstep(
 gl_FragColor=vec4(col.rgb*a,a*(1.-dark*.3));}`;
 
   const stage = $('.stage'), canvas = $('.stage canvas');
-  let gl = null, U = {}, bufA, bufB, from, to, rnd, dirty = true;
+  let gl = null, U = {}, bufA, bufB, from, to, rnd, dirty = true, lost = false;
   function initGL() {
+    if (start()) return true;
+    gl = null; return false;
+  }
+  // Phones may drop the WebGL context in the background: rebuild it on return
+  canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); lost = true; });
+  canvas.addEventListener('webglcontextrestored', () => { lost = !start(); if (!lost) { gl.viewport(0, 0, canvas.width, canvas.height); dirty = true; } });
+  function start() {
     gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false });
     if (!gl) return false;
     const prog = gl.createProgram();
@@ -131,8 +145,10 @@ gl_FragColor=vec4(col.rgb*a,a*(1.-dark*.3));}`;
       gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, data, gl.DYNAMIC_DRAW);
       gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, size, gl.FLOAT, false, 0, 0); return b;
     };
-    rnd = Float32Array.from({ length: N * 4 }, Math.random);
-    from = Float32Array.from({ length: N * 3 }, () => (Math.random() - .5) * 5); to = from.slice();
+    if (!rnd) {
+      rnd = Float32Array.from({ length: N * 4 }, Math.random);
+      from = Float32Array.from({ length: N * 3 }, () => (Math.random() - .5) * 5); to = from.slice();
+    }
     bufA = buffer('a', 3, from); bufB = buffer('b', 3, to); buffer('r', 4, rnd);
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     return true;
@@ -141,8 +157,9 @@ gl_FragColor=vec4(col.rgb*a,a*(1.-dark*.3));}`;
 
   let shape = '', t = 1, time = 0, night = 0;
   function morph(name) {
-    if (!gl || name === shape) return;
+    if (name === shape) return;
     shape = name;
+    if (!gl) return sketch(name);
     for (let i = 0; i < N; i++) { // where every grain is right now (same maths as the shader)
       const x = rnd[i * 4], k = ramp(t, x * .45, x * .45 + .55), arc = Math.sin(k * Math.PI) * (.1 + .42 * rnd[i * 4 + 2]), a = rnd[i * 4 + 1] * 6.2832 + k * 2.6, j = i * 3;
       from[j] += (to[j] - from[j]) * k + Math.cos(a) * arc;
@@ -151,6 +168,15 @@ gl_FragColor=vec4(col.rgb*a,a*(1.-dark*.3));}`;
     }
     to = points(name); upload(bufA, from); upload(bufB, to);
     t = calm ? 1 : 0; dirty = true;
+  }
+
+  // No WebGL: the same grains, drawn still inside the viewfinder, so the shutter keeps working
+  let pad = null;
+  function sketch(name) {
+    if (where !== 'hero') return;
+    if (!pad) { pad = document.createElement('canvas'); pad.width = pad.height = 640; glass.append(pad); }
+    const g = pad.getContext('2d'), p = points(name); g.clearRect(0, 0, 640, 640);
+    for (let i = 0; i < N; i++) { g.fillStyle = i % 2 ? '#4B1FA0' : '#C9780F'; g.fillRect((p[i * 3] + 1) * 320, (p[i * 3 + 1] + 1) * 320, 2.4, 2.4); }
   }
 
   /* The cloud sits on a page element; when it changes element it glides over. */
@@ -195,7 +221,8 @@ gl_FragColor=vec4(col.rgb*a,a*(1.-dark*.3));}`;
     shutter.setAttribute('aria-label', 'ส่องภาพตัวอย่างถัดไป');
     await wait(500); busy = false; shutter.removeAttribute('aria-disabled');
   }
-  shutter.addEventListener('click', snap);
+  // Announce results only to people who asked for one, not the automatic first run
+  shutter.addEventListener('click', () => { read.setAttribute('aria-live', 'polite'); snap(); });
 
   /* ---------- scroll ---------- */
   const hero = $('.hero'), how = $('#how'), get = $('#get'), bloom = $('.bloom');
@@ -216,31 +243,38 @@ gl_FragColor=vec4(col.rgb*a,a*(1.-dark*.3));}`;
     notes.forEach((n, j) => n.classList.toggle('on', j === i));
   }
   notes.forEach((n, i) => { n.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { held = true; setMark(i); } }); n.addEventListener('pointerleave', () => { held = false; }); });
-  const fade = (el, o) => { el.style.setProperty('--o', o.toFixed(3)); el.style.setProperty('--v', o > .01 ? 'visible' : 'hidden'); };
+  const fade = (el, o) => { put(el, '--o', o.toFixed(3)); put(el, '--v', o > .01 ? 'visible' : 'hidden'); };
+
+  // Tabbing to a link inside a step brings that step on screen
+  copies.forEach((c, i) => c.addEventListener('focusin', () => {
+    if (!calm && +c.style.getPropertyValue('--o') < .9) scrollTo({ top: how.offsetTop + (how.offsetHeight - innerHeight) * (CUT[i] + .13), behavior: 'instant' });
+  }));
 
   let live = true;
   function onScroll() {
     const vh = innerHeight, gone = clamp(1 - hero.getBoundingClientRect().bottom / vh), g = get.getBoundingClientRect(), closing = g.top < vh && g.bottom > 0;
-    const h = how.getBoundingClientRect(), q = calm ? 0 : clamp(-h.top / Math.max(1, h.height - vh));
+    const y = whyShot.getBoundingClientRect(), h = how.getBoundingClientRect(), q = calm ? 0 : clamp(-h.top / Math.max(1, h.height - vh));
     night = closing ? 1 : calm ? 0 : ramp(gone, .15, .8);
-    root.style.setProperty('--dusk', ramp(night, .35, 1).toFixed(3));
-    root.style.setProperty('--ember', ramp(night, 0, .5).toFixed(3));
-    root.style.setProperty('--hero', calm ? 1 : (1 - ramp(gone, .15, .5)).toFixed(3));
-    stage.classList.toggle('end', closing);
+    put(stage, '--dusk', ramp(night, .35, 1).toFixed(3));
+    put(stage, '--ember', ramp(night, 0, .5).toFixed(3));
+    put(hero, '--hero', calm ? 1 : (1 - ramp(gone, .15, .5)).toFixed(3));
+    hero.classList.toggle('gone', !calm && gone > .5);
     if (!calm) {
       fade(head, ramp(gone, .55, .85) * (1 - ramp(q, .1, .15)));
       copies.forEach((c, i) => {
         const a = CUT[i], b = CUT[i + 1], o = ramp(q, a, a + .04) * (1 - ramp(q, b - .05, b - .01));
-        fade(c, o); c.style.setProperty('--y', `${(1 - o) * (q < (a + b) / 2 ? 40 : -40)}px`);
+        fade(c, o); put(c, '--y', `${(1 - o) * (q < (a + b) / 2 ? 40 : -40)}px`);
       });
       const w2 = ramp(q, .38, .49), w3 = ramp(q, .64, .75), w = w3 > 0 ? w3 : w2;
-      shots[1].style.setProperty('--w', w2); shots[2].style.setProperty('--w', w3);
-      scan.style.setProperty('--w', w); scan.style.setProperty('--on', w > 0 && w < 1 ? 1 : 0);
-      how.style.setProperty('--py', `${(1 - ramp(q, .11, .22)) * 100}vh`);
-      how.style.setProperty('--ry', `${(-17 + 32 * ramp(q, .15, .8)).toFixed(2)}deg`);
-      how.style.setProperty('--rx', `${(4 * Math.sin(q * 7)).toFixed(2)}deg`);
+      put(shots[1], '--w', w2); put(shots[2], '--w', w3);
+      put(scan, '--w', w); put(scan, '--on', w > 0 && w < 1 ? 1 : 0);
+      put(how, '--py', `${(1 - ramp(q, .11, .22)) * 100}vh`);
+      put(how, '--ry', `${(-17 + 32 * ramp(q, .15, .8)).toFixed(2)}deg`);
+      put(how, '--rx', `${(4 * Math.sin(q * 7)).toFixed(2)}deg`);
     }
     live = closing || (calm ? gone < 1 : h.bottom > 0);
+    stage.classList.toggle('off', !live);
+    if (!calm) followCards(vh);
     if (closing) { where = 'end'; settle('lotus', bloom); }
     else if (calm || gone < .5) { where = 'hero'; settle(heroShape, glass); }
     else if (live) {
@@ -248,7 +282,7 @@ gl_FragColor=vec4(col.rgb*a,a*(1.-dark*.3));}`;
       if (q < .13) settle('frame', spotHead);
       else settle(q < .43 ? 'chedi' : q < .69 ? 'maybe' : 'n71', spotDust);
     }
-    if (!held) { const r = whyShot.getBoundingClientRect(), p = (vh * .62 - r.top) / r.height; setMark(p < .6 ? 0 : p < .85 ? 1 : 2); }
+    if (!held) { const p = (vh * .62 - y.top) / y.height; setMark(p < .6 ? 0 : p < .85 ? 1 : 2); }
     dirty = true;
   }
 
@@ -256,13 +290,16 @@ gl_FragColor=vec4(col.rgb*a,a*(1.-dark*.3));}`;
   const ptr = [-999, -999]; let last = performance.now(), stir = 0, lastY = scrollY, W = 0, H = 0, dpr = 1;
   function resize() {
     if (!gl) return;
-    dpr = Math.min(devicePixelRatio || 1, 2); W = canvas.clientWidth; H = canvas.clientHeight;
-    canvas.width = W * dpr; canvas.height = H * dpr; gl.viewport(0, 0, canvas.width, canvas.height); dirty = true;
+    W = canvas.clientWidth; H = canvas.clientHeight;
+    dpr = Math.min(devicePixelRatio || 1, 2, Math.max(1, Math.sqrt(2.6e6 / (W * H)))); // cap the pixels on big Retina screens
+    const w = Math.round(W * dpr), h = Math.round(H * dpr);
+    if (canvas.width === w && canvas.height === h) return; // phones fire resize whenever the address bar moves
+    canvas.width = w; canvas.height = h; gl.viewport(0, 0, canvas.width, canvas.height); dirty = true;
   }
   function frame(now) {
     requestAnimationFrame(frame);
     const dt = Math.min(.05, (now - last) / 1000); last = now;
-    if (!live || document.hidden || !anchor || (calm && !dirty)) return;
+    if (lost || !live || document.hidden || !anchor || (calm && !dirty)) return;
     dirty = false;
     if (!calm) { time += dt; t = Math.min(1, t + dt / 1.7); stir += (scrollY - lastY) * .004; }
     lastY = scrollY;
@@ -276,26 +313,39 @@ gl_FragColor=vec4(col.rgb*a,a*(1.-dark*.3));}`;
   }
   if (!calm) {
     addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { ptr[0] = e.clientX; ptr[1] = e.clientY; } }, { passive: true });
-    document.addEventListener('pointerleave', () => { ptr[0] = ptr[1] = -999; });
+    root.addEventListener('mouseleave', () => { ptr[0] = ptr[1] = -999; });
   }
 
   /* ---------- features: the autofocus frame ---------- */
-  const cards = $$('.cards .fc'), af = $('.af');
+  const cards = $$('.cards .fc'), grid = $('.cards'), af = $('.af');
+  let focused = null, hovering = false;
   function focusCard(c) {
-    if (!c || af.target === c) return; af.target = c;
-    Object.assign(af.style, { transform: `translate(${c.offsetLeft}px,${c.offsetTop}px)`, width: c.offsetWidth + 'px', height: c.offsetHeight + 'px' });
-    af.classList.add('on'); af.classList.remove('hit'); void af.offsetWidth; af.classList.add('hit');
+    if (!c || focused === c) return;
+    if (focused) focused.classList.remove('focus');
+    focused = c; c.classList.add('focus');
+    Object.assign(af.style, { transform: `translate3d(${c.offsetLeft}px,${c.offsetTop}px,0)`, width: c.offsetWidth + 'px', height: c.offsetHeight + 'px' });
+    af.classList.add('on');
+  }
+  // Scrolling walks through the six cards in order, on any screen; a mouse can still point at one
+  function followCards(vh) {
+    const g = grid.getBoundingClientRect();
+    if (g.bottom < 0 || g.top > vh || hovering) return;
+    const oneColumn = cards[1].offsetTop > cards[0].offsetTop;
+    const p = ((oneColumn ? .5 : .72) * vh - g.top) / (g.height * (oneColumn ? 1 : .92));
+    focusCard(cards[Math.floor(clamp(p, 0, .999) * cards.length)]);
   }
   if (!calm) {
-    cards.forEach(c => c.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') focusCard(c); }));
-    const mid = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && (innerWidth <= 920 || !af.target)) focusCard(e.target); }), { rootMargin: '-48% 0px -48% 0px' });
-    cards.forEach(c => mid.observe(c));
+    cards.forEach(c => {
+      c.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hovering = true; focusCard(c); } });
+      c.addEventListener('pointerleave', () => { hovering = false; });
+    });
     const dev = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); dev.unobserve(e.target); } }), { threshold: .3 });
     $$('.shot.dev').forEach(s => dev.observe(s));
   }
 
-  addEventListener('scroll', onScroll, { passive: true });
-  addEventListener('resize', () => { resize(); onScroll(); const c = af.target; af.target = null; focusCard(c); });
+  let queued = false;
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; onScroll(); }); } }, { passive: true });
+  addEventListener('resize', () => { resize(); onScroll(); const c = focused; focused = null; focusCard(c); });
   (async () => {
     try { await Promise.race([document.fonts.load('700 40px Prompt', '0123456789'), new Promise(r => setTimeout(r, 2500))]); } catch (e) { /* system digits */ }
     if (initGL()) { resize(); requestAnimationFrame(frame); }
