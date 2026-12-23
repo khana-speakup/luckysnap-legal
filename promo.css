@@ -88,12 +88,6 @@ h1 .ln{display:block;transform-origin:0 50%}
 .cards{position:relative}
 .af{display:none}
 .cine .af{display:block;position:absolute;left:0;top:0;z-index:2;pointer-events:none;opacity:0;will-change:transform;transition:transform .55s var(--ease),opacity .3s}
-/* touch screens: only the card in focus lifts its icon; six endless animations at once are heavy on tablets */
-@media(pointer:coarse){
-  .cine .fc.in .ico{animation:icoPop .8s var(--ease) calc(var(--i,0)*110ms + 220ms) both}
-  .cine .fc .ico{transition:transform .5s var(--ease)}
-  .cine .fc.focus .ico{transform:translateY(-5px) scale(1.07)}
-}
 .cine .af.on{opacity:1}
 .af::before,.mark::before{content:"";position:absolute;inset:-11px;--c:var(--violet);--l:26px;--t:4px;
   background:linear-gradient(var(--c) 0 0) 0 0/var(--l) var(--t),linear-gradient(var(--c) 0 0) 0 0/var(--t) var(--l),linear-gradient(var(--c) 0 0) 100% 0/var(--l) var(--t),linear-gradient(var(--c) 0 0) 100% 0/var(--t) var(--l),linear-gradient(var(--c) 0 0) 0 100%/var(--l) var(--t),linear-gradient(var(--c) 0 0) 0 100%/var(--t) var(--l),linear-gradient(var(--c) 0 0) 100% 100%/var(--l) var(--t),linear-gradient(var(--c) 0 0) 100% 100%/var(--t) var(--l);background-repeat:no-repeat}
