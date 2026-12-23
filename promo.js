@@ -14,6 +14,23 @@
     v = String(v); if (m[k] !== v) { m[k] = v; el.style.setProperty(k, v); }
   };
 
+  /* ---------- screen height that ignores the browser toolbar ---------- */
+  const touch = matchMedia('(pointer:coarse)');
+  let VH = innerHeight, lockedW = 0;
+  function lockHeight() {
+    const w = innerWidth, now = innerHeight;
+    // only the height moved, and by no more than a toolbar: keep the layout still
+    // (at the very top a smaller value is safe to take, nothing above can push the page)
+    if (touch.matches && w === lockedW && Math.abs(now - VH) < 160 && !(scrollY < 2 && now < VH)) return;
+    lockedW = w;
+    root.style.removeProperty('--vh');
+    const probe = document.createElement('div');
+    probe.style.cssText = 'position:absolute;visibility:hidden;height:calc(var(--vh)*100)';
+    document.body.append(probe); VH = probe.getBoundingClientRect().height || now; probe.remove();
+    if (touch.matches) root.style.setProperty('--vh', VH / 100 + 'px');
+  }
+  lockHeight();
+
   /* ---------- shapes: drawn once on a small canvas, then sampled into points ---------- */
   const S = 320;
   const digits = (g, list) => {
@@ -247,12 +264,12 @@ gl_FragColor=vec4(col.rgb*a,a*(1.-dark*.3));}`;
 
   // Tabbing to a link inside a step brings that step on screen
   copies.forEach((c, i) => c.addEventListener('focusin', () => {
-    if (!calm && +c.style.getPropertyValue('--o') < .9) scrollTo({ top: how.offsetTop + (how.offsetHeight - innerHeight) * (CUT[i] + .13), behavior: 'instant' });
+    if (!calm && +c.style.getPropertyValue('--o') < .9) scrollTo({ top: how.offsetTop + (how.offsetHeight - VH) * (CUT[i] + .13), behavior: 'instant' });
   }));
 
   let live = true;
   function onScroll() {
-    const vh = innerHeight, gone = clamp(1 - hero.getBoundingClientRect().bottom / vh), g = get.getBoundingClientRect(), closing = g.top < vh && g.bottom > 0;
+    const vh = VH, gone = clamp(1 - hero.getBoundingClientRect().bottom / vh), g = get.getBoundingClientRect(), closing = g.top < vh && g.bottom > 0;
     const y = whyShot.getBoundingClientRect(), h = how.getBoundingClientRect(), q = calm ? 0 : clamp(-h.top / Math.max(1, h.height - vh));
     night = closing ? 1 : calm ? 0 : ramp(gone, .15, .8);
     put(stage, '--dusk', ramp(night, .35, 1).toFixed(3));
@@ -331,9 +348,7 @@ gl_FragColor=vec4(col.rgb*a,a*(1.-dark*.3));}`;
     const g = grid.getBoundingClientRect();
     if (g.bottom < 0 || g.top > vh || hovering) return;
     const oneColumn = cards[1].offsetTop > cards[0].offsetTop;
-    // the stage is 100lvh, so this does not change when the browser toolbar slides in or out
-    const tall = stage.clientHeight || vh;
-    const at = clamp(((oneColumn ? .5 : .72) * tall - g.top) / (g.height * (oneColumn ? 1 : .92)), 0, .999) * cards.length;
+    const at = clamp(((oneColumn ? .5 : .72) * vh - g.top) / (g.height * (oneColumn ? 1 : .92)), 0, .999) * cards.length;
     const now = cards.indexOf(focused);
     // a finger resting on a boundary must not flip the frame back and forth
     if (now >= 0 && at > now - .25 && at < now + 1.25) return;
@@ -350,7 +365,7 @@ gl_FragColor=vec4(col.rgb*a,a*(1.-dark*.3));}`;
 
   let queued = false;
   addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; onScroll(); }); } }, { passive: true });
-  addEventListener('resize', () => { resize(); onScroll(); const c = focused; focused = null; focusCard(c); });
+  addEventListener('resize', () => { lockHeight(); resize(); onScroll(); const c = focused; focused = null; focusCard(c); });
   (async () => {
     try { await Promise.race([document.fonts.load('700 40px Prompt', '0123456789'), new Promise(r => setTimeout(r, 2500))]); } catch (e) { /* system digits */ }
     if (initGL()) { resize(); requestAnimationFrame(frame); }
