@@ -220,8 +220,10 @@ footer p{max-width:62ch;margin:0}
 .fc .slot{aspect-ratio:1/1;max-width:120px;margin:0 0 18px;border-radius:24px;padding:8px}
 .fc .ico{display:block;width:120px;height:120px;margin:0 0 14px}
 .fc{transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s}
+@media(hover:hover) and (pointer:fine){
 .fc:hover{transform:translateY(-6px);border-color:#D9C79D;box-shadow:0 1px 0 #EADFCB,0 26px 36px -22px rgba(42,17,102,.45)}
 .fc:hover .ico{animation-play-state:paused;transform:scale(1.07) rotate(-3deg)}
+}
 .fc .ico{transition:transform .35s var(--ease)}
 @keyframes fcIn{from{opacity:0;translate:0 36px;scale:.96}to{opacity:1;translate:0 0;scale:1}}
 @keyframes icoPop{from{opacity:0;translate:0 14px;scale:.6;rotate:-10deg}60%{rotate:3deg}to{opacity:1;translate:0 0;scale:1;rotate:0deg}}
