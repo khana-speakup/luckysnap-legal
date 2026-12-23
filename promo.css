@@ -94,6 +94,15 @@ h1 .ln{display:block;transform-origin:0 50%}
 .af::before,.mark::before{content:"";position:absolute;inset:-11px;--c:var(--violet);--l:26px;--t:4px;
   background:linear-gradient(var(--c) 0 0) 0 0/var(--l) var(--t),linear-gradient(var(--c) 0 0) 0 0/var(--t) var(--l),linear-gradient(var(--c) 0 0) 100% 0/var(--l) var(--t),linear-gradient(var(--c) 0 0) 100% 0/var(--t) var(--l),linear-gradient(var(--c) 0 0) 0 100%/var(--l) var(--t),linear-gradient(var(--c) 0 0) 0 100%/var(--t) var(--l),linear-gradient(var(--c) 0 0) 100% 100%/var(--l) var(--t),linear-gradient(var(--c) 0 0) 100% 100%/var(--t) var(--l);background-repeat:no-repeat}
 
+/* touch screens: the frame does not travel across the grid while a finger is scrolling; it fades in on the card */
+@media(pointer:coarse){
+  .cine .af{display:none}
+  .cine .fc{position:relative}
+  .cine .fc::after{content:"";position:absolute;inset:-12px;pointer-events:none;opacity:0;transition:opacity .35s;--c:var(--violet);--l:26px;--t:4px;
+    background:linear-gradient(var(--c) 0 0) 0 0/var(--l) var(--t),linear-gradient(var(--c) 0 0) 0 0/var(--t) var(--l),linear-gradient(var(--c) 0 0) 100% 0/var(--l) var(--t),linear-gradient(var(--c) 0 0) 100% 0/var(--t) var(--l),linear-gradient(var(--c) 0 0) 0 100%/var(--l) var(--t),linear-gradient(var(--c) 0 0) 0 100%/var(--t) var(--l),linear-gradient(var(--c) 0 0) 100% 100%/var(--l) var(--t),linear-gradient(var(--c) 0 0) 100% 100%/var(--t) var(--l);background-repeat:no-repeat}
+  .cine .fc.focus::after{opacity:1}
+}
+
 /* ---------- why: a spotlight walks over the real result ---------- */
 .why .shot{position:relative}
 .mark{display:none}

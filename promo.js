@@ -331,8 +331,13 @@ gl_FragColor=vec4(col.rgb*a,a*(1.-dark*.3));}`;
     const g = grid.getBoundingClientRect();
     if (g.bottom < 0 || g.top > vh || hovering) return;
     const oneColumn = cards[1].offsetTop > cards[0].offsetTop;
-    const p = ((oneColumn ? .5 : .72) * vh - g.top) / (g.height * (oneColumn ? 1 : .92));
-    focusCard(cards[Math.floor(clamp(p, 0, .999) * cards.length)]);
+    // the stage is 100lvh, so this does not change when the browser toolbar slides in or out
+    const tall = stage.clientHeight || vh;
+    const at = clamp(((oneColumn ? .5 : .72) * tall - g.top) / (g.height * (oneColumn ? 1 : .92)), 0, .999) * cards.length;
+    const now = cards.indexOf(focused);
+    // a finger resting on a boundary must not flip the frame back and forth
+    if (now >= 0 && at > now - .25 && at < now + 1.25) return;
+    focusCard(cards[Math.floor(at)]);
   }
   if (!calm) {
     cards.forEach(c => {
